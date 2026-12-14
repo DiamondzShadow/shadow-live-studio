@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shadow-live",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "vars": { "STREAM_CUSTOMER_HOST": "customer-iz2ablnmrvmtuea4.cloudflarestream.com" },
+  // Secrets (set with `wrangler secret put`, never committed): DATABASE_URL, AUTH_PRIVATE_KEY, CF_STREAM_TOKEN, CF_ACCOUNT_ID,
+  // SL_PARTNER_SECRET, BASE_RPC_URL, ARB_RPC_URL, RH_RPC_URL
+  // Production (owner 12-14): shadowtv.diamondz.one on the Neon main branch.
+  "workers_dev": false,
+  "routes": [{ "pattern": "shadowtv.diamondz.one", "custom_domain": true }],
+  "env": {
+    // Preview: Neon dev branch with sample data, shown with a "Preview · sample data" bar.
+    // Build and deploy with CLOUDFLARE_ENV=preview.
+    "preview": {
+      "name": "shadow-live-preview",
+      "workers_dev": false,
+      "routes": [{ "pattern": "shadowtv-preview.diamondz.one", "custom_domain": true }],
+      "vars": { "PREVIEW": "1", "STREAM_CUSTOMER_HOST": "customer-iz2ablnmrvmtuea4.cloudflarestream.com" }
+    }
+  }
+}

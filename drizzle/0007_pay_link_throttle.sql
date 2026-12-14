@@ -1,0 +1,1 @@
+ALTER TABLE "channels" ADD COLUMN "pay_link_requested_at" timestamp with time zone;

@@ -1,0 +1,1 @@
+ALTER TABLE "live_sessions" ADD COLUMN "backstage_input_id" text;

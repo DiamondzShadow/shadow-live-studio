@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local dev (never commit .dev.vars).
+# Neon connection string for the shadow_live database (use the dev branch locally).
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/shadow_live?sslmode=require
+# Random 32-byte hex key that signs session JWTs. Holds no funds.
+AUTH_PRIVATE_KEY=0x...
+# Cloudflare token limited to Stream Read + Write, and the account it belongs to.
+CF_STREAM_TOKEN=
+CF_ACCOUNT_ID=
+# Coin launches. Leave SL_PARTNER_SECRET empty locally: with it set, the studio launches REAL coins on Base.
+# For fork tests point LAUNCH_API_URL at a local launch API and BASE_RPC_URL at anvil (and run vite with VITE_BASE_RPC).
+SL_PARTNER_SECRET=
+LAUNCH_API_URL=
+BASE_RPC_URL=
